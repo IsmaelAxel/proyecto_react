@@ -1,16 +1,21 @@
+// Importamos el hook useState de React para manejar el estado del buscador
 import { useState } from 'react'
+// Importamos la hoja de estilos específica del componente App
 import './App.css'
+// Importamos el componente hijo Producto que renderizará cada tarjeta
 import Producto from "./components/Producto.jsx"
 
 
+// Definimos el componente principal App de la aplicación
 function App() {
 
+  // Arreglo de objetos con el catálogo inicial de productos (cada uno tiene id, nombre, precio, stock e imagen)
   const productos = [
     { id: 1, nombre: "Teclado", precio: 85, stock: 1, imagen: "/images/teclado.jpeg"},
     { id: 2, nombre: "Mouse", precio: 25, stock: 0, imagen: "/images/mouse.jpeg"},
     { id: 3, nombre: "Monitor", precio: 180, stock: 1, imagen: "/images/monitor.jpg"},
     { id: 4, nombre: "Auricular", precio: 200, stock: 1, imagen: "/images/auricular.jpg"},
-    { id: 5, nombre: "Webcam HD", precio: 55, stock: 1, imagen: "https://images.unsplash.com/photo-1628116709303-3c0db8f5a9aa?auto=format&fit=crop&w=800&q=80"},
+    { id: 5, nombre: "Webcam HD", precio: 55, stock: 1, imagen: "https://upload.wikimedia.org/wikipedia/commons/5/55/Webcam_01.jpg"},
     { id: 6, nombre: "Micrófono USB", precio: 95, stock: 1, imagen: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=80"},
     { id: 7, nombre: "Parlantes 2.1", precio: 110, stock: 0, imagen: "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80"},
     { id: 8, nombre: "Mousepad Gamer", precio: 22, stock: 1, imagen: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=800&q=80"},
@@ -27,12 +32,44 @@ function App() {
     { id: 19, nombre: "Lector de tarjetas", precio: 30, stock: 0, imagen: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=800&q=80"},
     { id: 20, nombre: "Hub USB 7 puertos", precio: 42, stock: 1, imagen: "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=800&q=80"}
   ]
+
+  // Creamos el estado "busqueda" inicializado como texto vacío "" y su función actualizadora "setBusqueda"
+  const [busqueda, setBusqueda] = useState("")
+  
+  // Creamos un nuevo arreglo filtrando los productos cuyo nombre coincida con lo escrito en "busqueda"
+  const productosFiltrados = productos.filter((producto) => {
+    // Convertimos tanto el nombre del producto como el texto buscado a minúsculas para que la búsqueda no distinga mayúsculas
+    return producto.nombre
+          .toLowerCase()
+          .includes(busqueda.toLowerCase())
+        
+  })
+
+  // Retornamos el JSX que se renderizará en pantalla
   return (
-    <main>
-      <h1>Catalogo de productos</h1>
-      <section className='contenedor-productos'>
+    // Contenedor principal del catálogo con estilos centrados y responsivos
+    <main className="catalogo-principal">
+      {/* Título principal de la página */}
+      <h1 className="titulo-catalogo">Catalogo de productos</h1>
+      {/* Input controlado: su valor depende del estado "busqueda" y cada cambio actualiza ese estado */}
+      <input
+        type="text"
+        className="buscador-productos"
+        placeholder='Ingresa tu producto...'
+        value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)}
+      />
+      {/* Renderizado condicional: si no hay productos que coincidan, muestra el mensaje de aviso */}
+      {productosFiltrados.length === 0 && (
+        <p className="mensaje-vacio">Producto no encontrado</p>
+      )}
+      {/* Grilla que contiene todas las tarjetas de productos */}
+      <section className="contenedor-productos">
+      
       {
-        productos.map((producto) => (
+        // Recorremos el arreglo filtrado con .map() para renderizar un componente Producto por cada elemento
+        productosFiltrados.map((producto) => (
+          // Pasamos una "key" única (obligatoria en listas de React) y las props con los datos del producto
           <Producto key={producto.id} nombre={producto.nombre} precio={producto.precio} stock={producto.stock} imagen={producto.imagen} />
         ))
       }
@@ -43,4 +80,5 @@ function App() {
 
 }
 
+// Exportamos el componente App para que main.jsx lo monte en el DOM
 export default App;
