@@ -54,18 +54,48 @@ function ProductosAPI({busqueda}) {
 
    // Paso 7: Renderizamos la interfaz según el estado actual (cargando, error o lista lista para mostrar)
    return (
-    <section className="seccion-productos-api">
-        <h2>Productos desde una API</h2>
+    <section className="w-full">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+            <h2 className="text-xl md:text-2xl font-semibold text-slate-800">Productos desde una API</h2>
+            {!cargando && !error && (
+                <span className="self-start sm:self-auto text-xs sm:text-sm font-medium text-slate-600 bg-white border border-slate-200 px-3 py-1 rounded-full shadow-xs transition-all duration-300">
+                    {productosFiltrados.length} {productosFiltrados.length === 1 ? "resultado" : "resultados"}
+                </span>
+            )}
+        </div>
 
-        {/* Paso 7.1: Mientras cargando sea true, mostramos un mensaje de espera */}
-        {cargando && <p>Cargando productos...</p>}
+        {/* Paso 7.1: Mientras cargando sea true, mostramos un estado de espera animado */}
+        {cargando && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6" aria-busy="true" aria-label="Cargando productos">
+                {Array.from({ length: 8 }).map((_, index) => (
+                    <div key={index} className="bg-white border border-slate-200/80 rounded-2xl p-4 sm:p-5 shadow-sm animate-pulse">
+                        <div className="h-48 sm:h-52 w-full bg-slate-200 rounded-xl mb-4" />
+                        <div className="h-5 bg-slate-200 rounded-md w-3/4 mb-2" />
+                        <div className="h-5 bg-slate-200 rounded-md w-1/3 mb-4" />
+                        <div className="h-7 bg-slate-200 rounded-full w-24" />
+                    </div>
+                ))}
+            </div>
+        )}
 
         {/* Paso 7.2: Si hubo un error, mostramos el mensaje correspondiente */}
-        {error && <p>{error}</p>}
+        {error && (
+            <p className="text-red-700 bg-red-50 border border-red-200 p-4 rounded-xl text-center font-medium shadow-xs animate-fade-in-up">
+                {error}
+            </p>
+        )}
 
         {/* Paso 7.3: Si terminó de cargar y no hubo errores, recorremos productosFiltrados y creamos un <Producto /> por cada ítem */}
-        {!cargando && !error && (
-            <div className="contenedor-productos">
+        {!cargando && !error && productosFiltrados.length === 0 && (
+            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-xs animate-fade-in-up">
+                <p className="text-slate-600 text-base sm:text-lg font-medium">
+                    No se encontraron productos para "<span className="text-blue-600 font-semibold">{busqueda}</span>".
+                </p>
+            </div>
+        )}
+
+        {!cargando && !error && productosFiltrados.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
                 {productosFiltrados.map((producto) => (
                     <Producto
                         key={producto.id}
