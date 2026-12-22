@@ -99,6 +99,7 @@ function ProductosAPI({busqueda}) {
                 {productosFiltrados.map((producto) => (
                     <Producto
                         key={producto.id}
+                        id={producto.id}
                         nombre={producto.title}
                         precio={producto.price}
                         stock={producto.stock}
