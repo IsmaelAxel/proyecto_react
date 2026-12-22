@@ -6,7 +6,7 @@ import Contacto from '../pages/Contacto.jsx'
 import DetalleProducto from '../pages/DetalleProducto.jsx'
 import NotFound from '../pages/NotFound.jsx'
 
-import MainLayout from '../layouts/MainLayout.jsx'
+import MainLayout from '../layouts/mainLayout.jsx'
 
 function AppRouter() {
     return (
