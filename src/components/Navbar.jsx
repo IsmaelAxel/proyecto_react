@@ -24,6 +24,14 @@ function Navbar() {
                         Contacto
                     </NavLink>
 
+                    <NavLink to="/login">
+                        Login
+                    </NavLink>
+
+                    <NavLink to="/perfil">
+                        Perfil
+                    </NavLink>
+
                 </div>
 
             </div>
