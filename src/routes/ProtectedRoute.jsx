@@ -1,9 +1,12 @@
 import {Navigate, Outlet} from "react-router-dom"
+import { useContext } from "react"
+import { AuthContext } from "../context/AuthContext"
 
-const ProtectedRoute = ({isAllowed}) => {
-    if(!isAllowed){
-        return <Navigate to="/login" replace />
+const ProtectedRoute = () => {
+    const {usuario} = useContext(AuthContext)
 
+    if(!usuario){
+        return <Navigate to="/login" replace/>
     }
 
     return <Outlet/>

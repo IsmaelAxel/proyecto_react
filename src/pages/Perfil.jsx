@@ -1,4 +1,10 @@
-const Perfil = ({usuario, cerrarSesion}) => {
+import { useContext } from "react"
+import { AuthContext } from "../context/AuthContext"
+
+const Perfil = () => {
+
+  const {usuario, cerrarSesion} = useContext(AuthContext)
+  
   return (
     <section className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-slate-300 px-4 py-8 sm:px-6 lg:px-8">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8 space-y-6">

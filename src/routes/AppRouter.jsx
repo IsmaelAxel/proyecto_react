@@ -7,11 +7,12 @@ import DetalleProducto from '../pages/DetalleProducto.jsx'
 import NotFound from '../pages/NotFound.jsx'
 import Perfil from '../pages/Perfil.jsx'
 import Login from '../pages/Login.jsx'
+import Registro from '../pages/Registro.jsx'
 import ProtectedRoute from './ProtectedRoute.jsx'
 
-import MainLayout from '../layouts/mainLayout.jsx'
+import MainLayout from '../layouts/MainLayout.jsx'
 
-function AppRouter({usuario, iniciarSesion, cerrarSesion}) {
+function AppRouter() {
     return (
         <BrowserRouter>
 
@@ -29,11 +30,13 @@ function AppRouter({usuario, iniciarSesion, cerrarSesion}) {
 
                     <Route path='*' element={<NotFound />} />
 
-                    <Route path='/login' element={<Login iniciarSesion={iniciarSesion}/>}/>
+                    <Route path='login' element={<Login/>}/>
                     
-                    <Route element={<ProtectedRoute isAllowed={!!usuario}/>}>
+                    <Route path='registro' element={<Registro/>}/>
+                    
+                    <Route element={<ProtectedRoute/>}>
 
-                    <Route path='/perfil' element={<Perfil usuario={usuario} cerrarSesion={cerrarSesion} />}/>
+                    <Route path='perfil' element={<Perfil/>}/>
 
                     </Route>
 

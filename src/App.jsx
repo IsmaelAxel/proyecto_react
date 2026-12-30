@@ -1,19 +1,14 @@
 import AppRouter from './routes/AppRouter.jsx'
-import { useState } from 'react'
+import AuthProvider from './context/AuthProvider.jsx'
 
 function App() {
-  const [usuario, setUsuario] = useState(null)
-  
-    const iniciarSesion = (datosUsuario) => {
-      setUsuario(datosUsuario)
-    }
 
-    const cerrarSesion = () => {
-      setUsuario(null)
-    }
   return (
-    <AppRouter usuario={usuario} iniciarSesion={iniciarSesion} cerrarSesion={cerrarSesion}/>
+    <AuthProvider>
+      <AppRouter/>
+    </AuthProvider>
   )
+  
 }
 
 export default App

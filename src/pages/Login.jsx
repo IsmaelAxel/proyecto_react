@@ -1,7 +1,11 @@
 import { useNavigate } from "react-router-dom"
 import { useForm } from "react-hook-form"
+import { useContext } from "react"
+import { AuthContext } from "../context/AuthContext"
 
-const Login = ({ iniciarSesion }) => {
+const Login = () => {
+
+    const {iniciarSesion} = useContext(AuthContext)
 
     const navigate = useNavigate()
 
