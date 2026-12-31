@@ -3,13 +3,56 @@ import { AuthContext } from "./AuthContext.js";
 import bcrypt from "bcryptjs";
 
 function AuthProvider({children}) {
-  const [usuario, setUsuario] = useState(null)
+  const [usuario, setUsuario] = useState(() => {
+    try {
+        return JSON.parse(
+            localStorage.getItem("usuario")
+        ) || null
+    }catch{
+        return null
+    }
+  })
   
-    const iniciarSesion = (datosUsuario) => {
-      setUsuario(datosUsuario)
+    const iniciarSesion = async (datos) => {
+      const usuarios = obtenerUsuarios()
+      const email = datos.email.trim().toLowerCase()
+
+      const usuarioEncontrado = usuarios.find((usuario) => {
+        return usuario.email === email
+      })
+
+      if(!usuarioEncontrado || !usuarioEncontrado.passwordHash){
+        throw new Error("Correo o contraseña incorrecta")
+      }
+
+
+      const passwordCorrecta = await bcrypt.compare(
+        datos.password, usuarioEncontrado.passwordHash
+      )
+
+      
+      if(!passwordCorrecta){ 
+        throw new Error("Correo o contraseña incorrecta")    
+      }
+
+      const usuarioLogueado = {
+        id: usuarioEncontrado.id,
+        nombre: usuarioEncontrado.nombre,
+        apellido: usuarioEncontrado.apellido,
+        email: usuarioEncontrado.email
+      }
+
+      localStorage.setItem(
+        "usuario",
+        JSON.stringify(usuarioLogueado)
+      )
+
+      setUsuario(usuarioLogueado)
     }
 
+
     const cerrarSesion = () => {
+    localStorage.removeItem("usuario")
       setUsuario(null)
     }
 

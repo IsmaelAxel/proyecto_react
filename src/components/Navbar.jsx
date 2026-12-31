@@ -1,6 +1,9 @@
 import { NavLink } from 'react-router-dom'
+import { useContext } from 'react'
+import { AuthContext } from '../context/AuthContext'
 
 function Navbar() {
+    const { usuario } = useContext(AuthContext)
     return (
         <nav className="bg-slate-900 text-white px-6 py-4">
 
@@ -24,13 +27,26 @@ function Navbar() {
                         Contacto
                     </NavLink>
 
-                    <NavLink to="/login">
-                        Login
-                    </NavLink>
 
-                    <NavLink to="/perfil">
-                        Perfil
-                    </NavLink>
+
+                    {usuario ? (
+                        <>
+                            <NavLink to="/perfil">
+                                Perfil
+                            </NavLink>
+
+                            <span className='text-blue-300'>
+                                hola, {usuario.nombre}
+                            </span>
+                        </>
+                    ) : (
+                        <>
+                            <NavLink to="/login">
+                                Login
+                            </NavLink>
+                        </>
+                    )
+                    }
 
                 </div>
 
